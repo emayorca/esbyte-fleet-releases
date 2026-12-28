@@ -1,8 +1,8 @@
 {
-    "versionCodigo":  10,
-    "versionNombre":  "1.0.9",
-    "apkUrl":  "https://github.com/emayorca/esbyte-fleet-releases/releases/download/v1.0.9-b10/EsbyteFleet_v1.0.9_b10.apk",
-    "nombreArchivo":  "EsbyteFleet_v1.0.9_b10.apk",
-    "notas":  "Nuevo nombre EsByte Fleet, icono oficial microchip ESBYTE, logo animado con borde neon y version visible en Login, soporte directo por WhatsApp en Login y Perfil, y boton Compartir App (QR y Web).",
-    "fechaPublicacion":  "2026-12-28 17:12:38"
+    "versionCodigo":  11,
+    "versionNombre":  "1.0.10",
+    "apkUrl":  "https://github.com/emayorca/esbyte-fleet-releases/releases/download/v1.0.10-b11/EsbyteFleet_v1.0.10_b11.apk",
+    "nombreArchivo":  "EsbyteFleet_v1.0.10_b11.apk",
+    "notas":  "Icono ESBYTE centrado opticamente, aro neon cortado arriba y abajo con balanceo suave, boton INGRESAR de medio ancho a la derecha y escudo verde/rojo compacto de estado de dispositivo en Login.",
+    "fechaPublicacion":  "2026-12-28 17:28:25"
 }
