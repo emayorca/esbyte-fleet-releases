@@ -1,8 +1,8 @@
 {
-    "versionCodigo":  12,
-    "versionNombre":  "1.0.11",
-    "apkUrl":  "https://github.com/emayorca/esbyte-fleet-releases/releases/download/v1.0.11-b12/EsbyteFleet_v1.0.11_b12.apk",
-    "nombreArchivo":  "EsbyteFleet_v1.0.11_b12.apk",
-    "notas":  "Compatibilidad total con nueva estructura H_Personal, Permisos Especiales (Supervisor/Aprobador RQ) y Empresas con logo desde SS_OT.",
-    "fechaPublicacion":  "2026-12-28 18:11:07"
+    "versionCodigo":  13,
+    "versionNombre":  "1.0.12",
+    "apkUrl":  "https://github.com/emayorca/esbyte-fleet-releases/releases/download/v1.0.12-b13/EsbyteFleet_v1.0.12_b13.apk",
+    "nombreArchivo":  "EsbyteFleet_v1.0.12_b13.apk",
+    "notas":  "Verificacion obligatoria de actualizacion desde GitHub al abrir el APK (incluso sin iniciar sesion) y respaldo triple CDN/Pages/API.",
+    "fechaPublicacion":  "2026-12-28 18:21:10"
 }
