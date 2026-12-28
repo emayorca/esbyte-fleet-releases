@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0F172A" />
-  <title>ESBYTE FLEET — Portal Oficial APK y Versión Web</title>
-  <link rel="icon" type="image/png" href="./logo.png" />
+  <title>ESBYTE.pe FLEET — Portal Oficial APK y Versión Web</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 110'%3E%3Cg stroke='%231e6091' stroke-width='4' stroke-linecap='round'%3E%3Cline x1='43' y1='32' x2='43' y2='20'/%3E%3Cline x1='52' y1='32' x2='52' y2='12'/%3E%3Cline x1='62' y1='32' x2='62' y2='20'/%3E%3Cline x1='71' y1='32' x2='71' y2='12'/%3E%3Cline x1='34' y1='41' x2='14' y2='41'/%3E%3Cline x1='34' y1='50' x2='22' y2='50'/%3E%3Cline x1='34' y1='60' x2='14' y2='60'/%3E%3Cline x1='34' y1='69' x2='22' y2='69'/%3E%3Cline x1='43' y1='78' x2='43' y2='98'/%3E%3Cline x1='52' y1='78' x2='52' y2='90'/%3E%3Cline x1='62' y1='78' x2='62' y2='98'/%3E%3Cline x1='71' y1='78' x2='71' y2='90'/%3E%3C/g%3E%3Cg fill='%231e6091'%3E%3Ccircle cx='52' cy='9.5' r='4.2'/%3E%3Ccircle cx='71' cy='9.5' r='4.2'/%3E%3Ccircle cx='11.5' cy='41' r='4.2'/%3E%3Ccircle cx='11.5' cy='60' r='4.2'/%3E%3Ccircle cx='43' cy='100.5' r='4.2'/%3E%3Ccircle cx='62' cy='100.5' r='4.2'/%3E%3C/g%3E%3Crect x='34' y='32' width='46' height='46' rx='9' fill='%231e6091'/%3E%3Ctext x='57' y='63' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-size='22' font-weight='900' fill='%23ffffff'%3EES%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
       --navy: #0F172A;
@@ -62,29 +62,77 @@
       z-index: 1;
     }
 
-    .logo-wrap {
-      width: 78px;
-      height: 78px;
-      margin: 0 auto 12px;
-      border-radius: 20px;
-      background: #FFFFFF;
-      padding: 8px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-      display: flex;
+    .brand-logo-card {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 4px;
+      margin: 0 auto 12px;
+      padding: 8px 22px 8px 14px;
+      border-radius: 22px;
+      background: #FFFFFF;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(255, 255, 255, 0.14);
     }
 
-    .logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
+    .esb-chip-svg {
+      width: 58px;
+      height: 76px;
+      flex-shrink: 0;
+      display: block;
+      filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.14));
+    }
+
+    .brand-wordmark {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 38px;
+      font-weight: 900;
+      color: #0B1120;
+      letter-spacing: -0.8px;
+      line-height: 1;
+      text-shadow: 0 3px 6px rgba(15, 23, 42, 0.18);
+      user-select: none;
+    }
+
+    /* Animación corporativa Microchip ESBYTE (idéntica a tablas HTML Web) */
+    @keyframes esbChipFillRise {
+      0% { transform: translateY(46px); }
+      75%, 90% { transform: translateY(0); }
+      100% { transform: translateY(46px); }
+    }
+
+    @keyframes esbPinDraw {
+      0%, 8% { stroke-dashoffset: 30; opacity: 0.25; }
+      45%, 80% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 30; opacity: 0.25; }
+    }
+
+    @keyframes esbDotPop {
+      0%, 35% { transform: scale(0); opacity: 0; }
+      52%, 80% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(0); opacity: 0; }
+    }
+
+    .esb-chip-fill {
+      animation: esbChipFillRise 2.4s ease-in-out infinite;
+    }
+
+    .esb-chip-pin {
+      stroke-dasharray: 30;
+      stroke-dashoffset: 30;
+      animation: esbPinDraw 2.4s ease-in-out infinite;
+    }
+
+    .esb-chip-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: esbDotPop 2.4s ease-in-out infinite;
     }
 
     .brand-title {
-      font-size: 24px;
+      font-size: 16px;
       font-weight: 800;
-      letter-spacing: 1.4px;
+      letter-spacing: 3.4px;
+      color: #FFFFFF;
     }
 
     .brand-title span {
@@ -439,16 +487,58 @@
       .meta-grid { grid-template-columns: 1fr 1fr; }
       .meta-item:last-child { grid-column: span 2; }
       .btn-row { grid-template-columns: 1fr; }
+      .brand-logo-card { padding: 7px 18px 7px 12px; }
+      .esb-chip-svg { width: 50px; height: 66px; }
+      .brand-wordmark { font-size: 32px; }
     }
   </style>
 </head>
 <body>
   <header class="hero">
     <div class="hero-inner">
-      <div class="logo-wrap">
-        <img src="./logo.png" alt="Logo Esbyte Fleet" id="logoImg" onerror="this.style.display='none'" />
+      <div class="brand-logo-card" aria-label="ESBYTE.pe">
+        <svg class="esb-chip-svg" viewBox="5 3 79 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo animado ESBYTE">
+          <defs>
+            <clipPath id="esbChipClipHero">
+              <rect x="34" y="32" width="46" height="46" rx="8" ry="8" />
+            </clipPath>
+            <linearGradient id="esbChipGradHero" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#1d4ed8" />
+              <stop offset="50%" stop-color="#1e6091" />
+              <stop offset="100%" stop-color="#0ea5e9" />
+            </linearGradient>
+          </defs>
+          <!-- Pines superiores -->
+          <line class="esb-chip-pin" x1="43" y1="32" x2="43" y2="20" stroke="#f97316" stroke-width="3.2" stroke-linecap="round" />
+          <line class="esb-chip-pin" x1="52" y1="32" x2="52" y2="12" stroke="#0ea5e9" stroke-width="3.2" stroke-linecap="round" />
+          <circle class="esb-chip-dot" cx="52" cy="9.5" r="3.6" fill="#0ea5e9" />
+          <line class="esb-chip-pin" x1="62" y1="32" x2="62" y2="20" stroke="#10b981" stroke-width="3.2" stroke-linecap="round" />
+          <line class="esb-chip-pin" x1="71" y1="32" x2="71" y2="12" stroke="#8b5cf6" stroke-width="3.2" stroke-linecap="round" />
+          <circle class="esb-chip-dot" cx="71" cy="9.5" r="3.6" fill="#8b5cf6" />
+          <!-- Pines izquierdos -->
+          <line class="esb-chip-pin" x1="34" y1="41" x2="14" y2="41" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round" />
+          <circle class="esb-chip-dot" cx="11.5" cy="41" r="3.6" fill="#f59e0b" />
+          <line class="esb-chip-pin" x1="34" y1="50" x2="22" y2="50" stroke="#ec4899" stroke-width="3.2" stroke-linecap="round" />
+          <line class="esb-chip-pin" x1="34" y1="60" x2="14" y2="60" stroke="#14b8a6" stroke-width="3.2" stroke-linecap="round" />
+          <circle class="esb-chip-dot" cx="11.5" cy="60" r="3.6" fill="#14b8a6" />
+          <line class="esb-chip-pin" x1="34" y1="69" x2="22" y2="69" stroke="#6366f1" stroke-width="3.2" stroke-linecap="round" />
+          <!-- Pines inferiores -->
+          <line class="esb-chip-pin" x1="43" y1="78" x2="43" y2="98" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round" />
+          <circle class="esb-chip-dot" cx="43" cy="100.5" r="3.6" fill="#ef4444" />
+          <line class="esb-chip-pin" x1="52" y1="78" x2="52" y2="90" stroke="#06b6d4" stroke-width="3.2" stroke-linecap="round" />
+          <line class="esb-chip-pin" x1="62" y1="78" x2="62" y2="98" stroke="#22c55e" stroke-width="3.2" stroke-linecap="round" />
+          <circle class="esb-chip-dot" cx="62" cy="100.5" r="3.6" fill="#22c55e" />
+          <line class="esb-chip-pin" x1="71" y1="78" x2="71" y2="90" stroke="#a855f7" stroke-width="3.2" stroke-linecap="round" />
+          <!-- Cuerpo del chip ES con llenado ascendente -->
+          <rect x="34" y="32" width="46" height="46" rx="8" ry="8" fill="#e2e8f0" stroke="#1e6091" stroke-width="2" />
+          <g clip-path="url(#esbChipClipHero)">
+            <rect class="esb-chip-fill" x="34" y="32" width="46" height="46" fill="url(#esbChipGradHero)" />
+          </g>
+          <text x="57" y="62.5" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="22" font-weight="900" fill="#ffffff" letter-spacing="0.5">ES</text>
+        </svg>
+        <span class="brand-wordmark">BYTE.pe</span>
       </div>
-      <h1 class="brand-title">ESBYTE<span>.PE</span> FLEET</h1>
+      <h1 class="brand-title"><span>FLEET</span> · GESTIÓN DE FLOTA</h1>
       <p class="brand-sub">Portal Oficial de Descarga Android (APK) y Acceso Web</p>
       <div class="live-pill">
         <span class="live-dot"></span>
@@ -800,28 +890,88 @@
         ctx.fillRect(0, 0, w, h);
 
         // Cabecera oscura corporativa
-        const grad = ctx.createLinearGradient(0, 0, w, 210);
+        const grad = ctx.createLinearGradient(0, 0, w, 224);
         grad.addColorStop(0, "#0F172A");
         grad.addColorStop(1, "#1E293B");
         ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, w, 200);
+        ctx.fillRect(0, 0, w, 218);
 
         // Franja ámbar decorativa
         ctx.fillStyle = "#F59E0B";
-        ctx.fillRect(0, 194, w, 6);
+        ctx.fillRect(0, 212, w, 6);
+
+        // Pastilla blanca con logo ESBYTE.pe (microchip + BYTE.pe)
+        const pillW = 316;
+        const pillH = 92;
+        const pillX = (w - pillW) / 2;
+        const pillY = 22;
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath();
+        ctx.roundRect(pillX, pillY, pillW, pillH, 20);
+        ctx.fill();
+
+        // Dibujar microchip ES vectorial dentro de la pastilla
+        ctx.save();
+        const sc = 0.72;
+        ctx.translate(pillX + 18, pillY + 8);
+        ctx.scale(sc, sc);
+        const pines = [
+          [43, 32, 43, 20, "#f97316", null],
+          [52, 32, 52, 12, "#0ea5e9", [52, 9.5]],
+          [62, 32, 62, 20, "#10b981", null],
+          [71, 32, 71, 12, "#8b5cf6", [71, 9.5]],
+          [34, 41, 14, 41, "#f59e0b", [11.5, 41]],
+          [34, 50, 22, 50, "#ec4899", null],
+          [34, 60, 14, 60, "#14b8a6", [11.5, 60]],
+          [34, 69, 22, 69, "#6366f1", null],
+          [43, 78, 43, 98, "#ef4444", [43, 100.5]],
+          [52, 78, 52, 90, "#06b6d4", null],
+          [62, 78, 62, 98, "#22c55e", [62, 100.5]],
+          [71, 78, 71, 90, "#a855f7", null]
+        ];
+        ctx.lineCap = "round";
+        ctx.lineWidth = 3.6;
+        pines.forEach(function (p) {
+          ctx.strokeStyle = p[4];
+          ctx.beginPath();
+          ctx.moveTo(p[0], p[1]);
+          ctx.lineTo(p[2], p[3]);
+          ctx.stroke();
+          if (p[5]) {
+            ctx.fillStyle = p[4];
+            ctx.beginPath();
+            ctx.arc(p[5][0], p[5][1], 4.0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+        const chipGrad = ctx.createLinearGradient(34, 78, 80, 32);
+        chipGrad.addColorStop(0, "#1d4ed8");
+        chipGrad.addColorStop(0.5, "#1e6091");
+        chipGrad.addColorStop(1, "#0ea5e9");
+        ctx.fillStyle = chipGrad;
+        ctx.beginPath();
+        ctx.roundRect(34, 32, 46, 46, 8);
+        ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.textAlign = "center";
+        ctx.font = "900 22px Arial Black, Arial, sans-serif";
+        ctx.fillText("ES", 57, 63);
+        ctx.restore();
+
+        // Texto BYTE.pe junto al chip
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#0B1120";
+        ctx.font = "900 46px Arial, sans-serif";
+        ctx.fillText("BYTE.pe", pillX + 86, pillY + 62);
 
         ctx.textAlign = "center";
-        ctx.fillStyle = "#FFFFFF";
-        ctx.font = "800 44px Arial, sans-serif";
-        ctx.fillText("ESBYTE.PE FLEET", w / 2, 92);
-
         ctx.fillStyle = "#FDE68A";
-        ctx.font = "700 22px Arial, sans-serif";
-        ctx.fillText("PORTAL OFICIAL · APP ANDROID Y VERSIÓN WEB", w / 2, 140);
+        ctx.font = "800 21px Arial, sans-serif";
+        ctx.fillText("FLEET · PORTAL OFICIAL APP ANDROID Y VERSIÓN WEB", w / 2, 154);
 
         ctx.fillStyle = "#94A3B8";
-        ctx.font = "600 18px Arial, sans-serif";
-        ctx.fillText("QR PERMANENTE · SIEMPRE ACTUALIZADO A LA ÚLTIMA VERSIÓN", w / 2, 174);
+        ctx.font = "600 17px Arial, sans-serif";
+        ctx.fillText("QR PERMANENTE · SIEMPRE ACTUALIZADO A LA ÚLTIMA VERSIÓN", w / 2, 188);
 
         // Marco del QR
         const qrBoxSize = 440;
