@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F172A" />
+  <title>ESBYTE FLEET — Portal Oficial APK y Versión Web</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <style>
+    :root {
+      --navy: #0F172A;
+      --navy-2: #1E293B;
+      --indigo: #2E2278;
+      --amber: #F59E0B;
+      --amber-dark: #D97706;
+      --emerald: #059669;
+      --emerald-bg: #ECFDF5;
+      --emerald-bd: #A7F3D0;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #64748B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #172554 55%, var(--navy-2) 100%);
+      color: #FFFFFF;
+      padding: 28px 16px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 15%, rgba(245, 158, 11, 0.18), transparent 45%),
+                  radial-gradient(circle at 15% 85%, rgba(56, 189, 248, 0.14), transparent 45%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo-wrap {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 12px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      padding: 8px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+    }
+
+    .brand-title span {
+      color: var(--amber);
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: #CBD5E1;
+      margin-top: 4px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      color: #A7F3D0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34D399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+    }
+
+    .container {
+      max-width: 560px;
+      margin: -34px auto 32px;
+      padding: 0 14px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+    }
+
+    .card-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid #F1F5F9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-android { background: #ECFDF5; color: #059669; }
+    .icon-web     { background: #EEF2FF; color: #3730A3; }
+    .icon-qr      { background: #FFFBEB; color: #B45309; }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.2px;
+    }
+
+    .card-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-version {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FDE68A;
+    }
+
+    .badge-web {
+      background: #E0E7FF;
+      color: #312E81;
+      border: 1px solid #C7D2FE;
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .meta-item {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 11px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .meta-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .meta-value {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    .notes-box {
+      background: #F8FAFC;
+      border-left: 3px solid var(--amber);
+      border-radius: 0 10px 10px 0;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: #334155;
+    }
+
+    .notes-box strong {
+      display: block;
+      font-size: 10px;
+      color: #92400E;
+      letter-spacing: 0.5px;
+      margin-bottom: 3px;
+      text-transform: uppercase;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--amber) 0%, var(--amber-dark) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.28);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.96;
+    }
+
+    .btn-primary[aria-disabled="true"] {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .btn-indigo {
+      background: linear-gradient(135deg, #1E293B 0%, var(--indigo) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(46, 34, 120, 0.22);
+    }
+
+    .btn-whatsapp {
+      background: #16A34A;
+      color: #FFFFFF;
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--navy);
+      border: 1.5px solid #CBD5E1;
+      font-size: 12px;
+      padding: 10px 12px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .steps {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #E2E8F0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .steps-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12px;
+      color: #334155;
+    }
+
+    .step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .qr-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .qr-frame {
+      background: #FFFFFF;
+      padding: 14px;
+      border-radius: 16px;
+      border: 2px solid #E2E8F0;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #qrCanvas, #qrFallbackImg {
+      width: 196px;
+      height: 196px;
+      display: block;
+    }
+
+    .qr-url-chip {
+      margin-top: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--indigo);
+      background: #EEF2FF;
+      border: 1px solid #C7D2FE;
+      padding: 5px 10px;
+      border-radius: 8px;
+      word-break: break-all;
+    }
+
+    .qr-caption {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 10px;
+      max-width: 380px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 6px 12px 18px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--emerald);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.3);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 420px) {
+      .meta-grid { grid-template-columns: 1fr 1fr; }
+      .meta-item:last-child { grid-column: span 2; }
+      .btn-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="logo-wrap">
+        <img src="./logo.png" alt="Logo Esbyte Fleet" id="logoImg" onerror="this.style.display='none'" />
+      </div>
+      <h1 class="brand-title">ESBYTE<span>.PE</span> FLEET</h1>
+      <p class="brand-sub">Portal Oficial de Descarga Android (APK) y Acceso Web</p>
+      <div class="live-pill">
+        <span class="live-dot"></span>
+        <span id="pillEstado">ACTUALIZADO AUTOMÁTICAMENTE</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- CARD 1: DESCARGA APK ANDROID -->
+    <section class="card">
+      <div class="card-head">
+        <div class="card-head-left">
+          <div class="icon-box icon-android" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 00-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C2.92 11.03 1 14.22 1 17.8h22c0-3.58-1.92-6.77-5.4-8.32zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="card-title">APP ANDROID (APK OFICIAL)</div>
+            <div class="card-sub">Siempre descarga la última versión firmada</div>
+          </div>
+        </div>
+        <span class="badge badge-version" id="badgeVersion">Cargando...</span>
+      </div>
+
+      <div class="card-body">
+        <div class="meta-grid">
+          <div class="meta-item">
+            <div class="meta-label">Versión</div>
+            <div class="meta-value" id="metaVersion">---</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Build</div>
+            <div class="meta-value" id="metaBuild">---</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Publicado</div>
+            <div class="meta-value" id="metaFecha">---</div>
+          </div>
+        </div>
+
+        <div class="notes-box">
+          <strong>Novedades de esta versión</strong>
+          <span id="txtNotas">Consultando última compilación publicada en GitHub Releases...</span>
+        </div>
+
+        <a id="btnDescargarApk" href="#" class="btn btn-primary" aria-disabled="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span id="txtBtnApk">CARGANDO ÚLTIMA VERSIÓN...</span>
+        </a>
+
+        <div class="steps">
+          <div class="steps-title">Guía rápida de instalación en dispositivo nuevo</div>
+          <div class="step">
+            <span class="step-num">1</span>
+            <span>Toca <strong>Descargar APK Android</strong> y abre el archivo al finalizar la descarga.</span>
+          </div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <span>Si Android solicita permiso, activa <strong>Permitir desde esta fuente</strong> y pulsa <strong>Instalar</strong>.</span>
+          </div>
+          <div class="step">
+            <span class="step-num">3</span>
+            <span>Inicia sesión con tu usuario. Al ser equipo nuevo, selecciona <strong>TRABAJO</strong> o <strong>PERSONAL</strong> para enviar la solicitud de autorización al Administrador.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARD 2: ACCESO VERSIÓN WEB -->
+    <section class="card">
+      <div class="card-head">
+        <div class="card-head-left">
+          <div class="icon-box icon-web" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="card-title">VERSIÓN WEB CORPORATIVA</div>
+            <div class="card-sub">Acceso desde PC, Laptop o navegador móvil</div>
+          </div>
+        </div>
+        <span class="badge badge-web">WEB APP</span>
+      </div>
+
+      <div class="card-body">
+        <a id="btnAbrirWeb" href="https://script.google.com/macros/s/AKfycbxALnwEEESegKvOr4FSfKbCg4TwLneGR2MV6nCHvtAUuFzYizQ6iXCEnkX8CNS8kheM7g/exec" target="_blank" rel="noopener noreferrer" class="btn btn-indigo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+          <span>ABRIR ESBYTE FLEET WEB</span>
+        </a>
+        <div class="btn-row">
+          <button type="button" class="btn btn-outline" id="btnCopiarWeb">
+            Copiar enlace Web
+          </button>
+          <button type="button" class="btn btn-outline" id="btnCopiarPortal">
+            Copiar enlace de este Portal
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARD 3: CÓDIGO QR PERMANENTE -->
+    <section class="card">
+      <div class="card-head">
+        <div class="card-head-left">
+          <div class="icon-box icon-qr" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"/>
+              <rect x="14" y="3" width="7" height="7"/>
+              <rect x="3" y="14" width="7" height="7"/>
+              <path d="M14 14h3v3h-3zM17 17h4v4h-4zM20 14h1v1h-1zM14 20h1v1h-1z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="card-title">CÓDIGO QR PERMANENTE</div>
+            <div class="card-sub">Nunca caduca · Siempre apunta a la última versión</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="qr-panel">
+          <div class="qr-frame">
+            <canvas id="qrCanvas" width="220" height="220" aria-label="Código QR de Esbyte Fleet"></canvas>
+            <img id="qrFallbackImg" alt="Código QR de Esbyte Fleet" style="display:none;" />
+          </div>
+          <div class="qr-url-chip" id="txtUrlPortal">https://emayorca.github.io/esbyte-fleet-releases/</div>
+          <p class="qr-caption">
+            Comparte este QR o el enlace con tu equipo: cada vez que se publique una nueva versión del APK, el mismo QR descargará automáticamente la actualización más reciente.
+          </p>
+        </div>
+
+        <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
+          <button type="button" class="btn btn-whatsapp" id="btnCompartirWa">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8a9.87 9.87 0 01-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 01-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.9 6.99c0 5.45-4.44 9.88-9.9 9.88zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+            <span>COMPARTIR ENLACES POR WHATSAPP</span>
+          </button>
+          <button type="button" class="btn btn-outline" id="btnDescargarQrCard">
+            Descargar Tarjeta QR Corporativa (PNG para imprimir / WhatsApp)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Soporte Técnico TI Esbyte · <a href="https://wa.me/51948429604" target="_blank" rel="noopener">+51 948 429 604</a><br />
+      ESBYTE FLEET · Sistema de Gestión de Flota y OTs
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Generador QR ligero sin dependencias -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script>
+    (function () {
+      const REPO_OWNER = "emayorca";
+      const REPO_NAME = "esbyte-fleet-releases";
+      const PORTAL_URL = "https://" + REPO_OWNER + ".github.io/" + REPO_NAME + "/";
+      const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxALnwEEESegKvOr4FSfKbCg4TwLneGR2MV6nCHvtAUuFzYizQ6iXCEnkX8CNS8kheM7g/exec";
+
+      let infoActual = {
+        versionNombre: "1.0.8",
+        versionCodigo: 9,
+        apkUrl: "",
+        notas: "",
+        fechaPublicacion: ""
+      };
+
+      const elBadge = document.getElementById("badgeVersion");
+      const elMetaVer = document.getElementById("metaVersion");
+      const elMetaBuild = document.getElementById("metaBuild");
+      const elMetaFecha = document.getElementById("metaFecha");
+      const elNotas = document.getElementById("txtNotas");
+      const elBtnApk = document.getElementById("btnDescargarApk");
+      const elTxtBtnApk = document.getElementById("txtBtnApk");
+      const elPill = document.getElementById("pillEstado");
+      const elToast = document.getElementById("toast");
+
+      function mostrarToast(msg) {
+        elToast.textContent = msg;
+        elToast.classList.add("show");
+        clearTimeout(mostrarToast._t);
+        mostrarToast._t = setTimeout(function () {
+          elToast.classList.remove("show");
+        }, 2600);
+      }
+
+      function copiarTexto(texto, aviso) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(texto).then(function () {
+            mostrarToast(aviso);
+          }).catch(function () {
+            fallbackCopiar(texto, aviso);
+          });
+        } else {
+          fallbackCopiar(texto, aviso);
+        }
+      }
+
+      function fallbackCopiar(texto, aviso) {
+        const ta = document.createElement("textarea");
+        ta.value = texto;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (_) {}
+        document.body.removeChild(ta);
+        mostrarToast(aviso);
+      }
+
+      function formatearFechaCorta(raw) {
+        if (!raw) return "Reciente";
+        const s = String(raw).trim();
+        const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (m) return m[3] + "/" + m[2] + "/" + m[1];
+        return s.slice(0, 10);
+      }
+
+      function aplicarVersionUI(data) {
+        infoActual = Object.assign({}, infoActual, data || {});
+        const vNom = infoActual.versionNombre || "1.0.0";
+        const vCod = infoActual.versionCodigo || 1;
+        elBadge.textContent = "v" + vNom + " · Build " + vCod;
+        elMetaVer.textContent = "v" + vNom;
+        elMetaBuild.textContent = "#" + vCod;
+        elMetaFecha.textContent = formatearFechaCorta(infoActual.fechaPublicacion);
+        elPill.textContent = "ÚLTIMA VERSIÓN DISPONIBLE · v" + vNom;
+        elNotas.textContent = (infoActual.notas && infoActual.notas.trim())
+          ? infoActual.notas.trim()
+          : "Última versión oficial firmada con mejoras de seguridad y rendimiento.";
+
+        if (infoActual.apkUrl) {
+          elBtnApk.href = infoActual.apkUrl;
+          elBtnApk.removeAttribute("aria-disabled");
+          elTxtBtnApk.textContent = "DESCARGAR APK v" + vNom + " (ANDROID)";
+        } else {
+          elTxtBtnApk.textContent = "SIN APK DISPONIBLE AÚN";
+        }
+      }
+
+      async function cargarUltimaVersion() {
+        // 1) Intentar ./version.json en el mismo origen (instantáneo, sin límites)
+        try {
+          const r = await fetch("./version.json?t=" + Date.now(), { cache: "no-store" });
+          if (r.ok) {
+            const j = await r.json();
+            if (j && j.apkUrl) {
+              aplicarVersionUI(j);
+              return;
+            }
+          }
+        } catch (_) {}
+
+        // 2) Respaldo automático: GitHub Releases API pública
+        try {
+          const rApi = await fetch("https://api.github.com/repos/" + REPO_OWNER + "/" + REPO_NAME + "/releases/latest");
+          if (rApi.ok) {
+            const rel = await rApi.json();
+            const assets = Array.isArray(rel.assets) ? rel.assets : [];
+            const apkAsset = assets.find(function (a) {
+              return a && a.name && a.name.toLowerCase().endsWith(".apk");
+            });
+            const tag = String(rel.tag_name || "");
+            const m = tag.match(/v?(\d+(?:\.\d+)*)(?:[-_.]b(\d+))?/i);
+            aplicarVersionUI({
+              versionNombre: m ? m[1] : "1.0.8",
+              versionCodigo: m && m[2] ? Number(m[2]) : 1,
+              apkUrl: apkAsset ? apkAsset.browser_download_url : "",
+              notas: rel.body || "",
+              fechaPublicacion: rel.published_at || ""
+            });
+            return;
+          }
+        } catch (_) {}
+
+        elTxtBtnApk.textContent = "VER RELEASES EN GITHUB";
+        elBtnApk.href = "https://github.com/" + REPO_OWNER + "/" + REPO_NAME + "/releases/latest";
+        elBtnApk.removeAttribute("aria-disabled");
+      }
+
+      function dibujarQrEnCanvas(canvas, texto, tamanoPx) {
+        if (typeof window.qrcode !== "function") return false;
+        const qr = window.qrcode(0, "M");
+        qr.addData(texto);
+        qr.make();
+        const count = qr.getModuleCount();
+        const ctx = canvas.getContext("2d");
+        const margin = 12;
+        const size = tamanoPx || canvas.width;
+        canvas.width = size;
+        canvas.height = size;
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, size, size);
+
+        const tile = (size - margin * 2) / count;
+        ctx.fillStyle = "#0F172A";
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (qr.isDark(r, c)) {
+              const x = Math.round(margin + c * tile);
+              const y = Math.round(margin + r * tile);
+              const w = Math.ceil(margin + (c + 1) * tile) - x;
+              const h = Math.ceil(margin + (r + 1) * tile) - y;
+              ctx.fillRect(x, y, w, h);
+            }
+          }
+        }
+        return true;
+      }
+
+      function inicializarQr() {
+        const canvas = document.getElementById("qrCanvas");
+        const fallback = document.getElementById("qrFallbackImg");
+        const ok = dibujarQrEnCanvas(canvas, PORTAL_URL, 220);
+        if (!ok) {
+          canvas.style.display = "none";
+          fallback.src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&color=0F172A&data=" + encodeURIComponent(PORTAL_URL);
+          fallback.style.display = "block";
+        }
+      }
+
+      function descargarTarjetaQrPng() {
+        const w = 720;
+        const h = 960;
+        const card = document.createElement("canvas");
+        card.width = w;
+        card.height = h;
+        const ctx = card.getContext("2d");
+
+        // Fondo blanco general
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, w, h);
+
+        // Cabecera oscura corporativa
+        const grad = ctx.createLinearGradient(0, 0, w, 210);
+        grad.addColorStop(0, "#0F172A");
+        grad.addColorStop(1, "#1E293B");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, 200);
+
+        // Franja ámbar decorativa
+        ctx.fillStyle = "#F59E0B";
+        ctx.fillRect(0, 194, w, 6);
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "800 44px Arial, sans-serif";
+        ctx.fillText("ESBYTE.PE FLEET", w / 2, 92);
+
+        ctx.fillStyle = "#FDE68A";
+        ctx.font = "700 22px Arial, sans-serif";
+        ctx.fillText("PORTAL OFICIAL · APP ANDROID Y VERSIÓN WEB", w / 2, 140);
+
+        ctx.fillStyle = "#94A3B8";
+        ctx.font = "600 18px Arial, sans-serif";
+        ctx.fillText("QR PERMANENTE · SIEMPRE ACTUALIZADO A LA ÚLTIMA VERSIÓN", w / 2, 174);
+
+        // Marco del QR
+        const qrBoxSize = 440;
+        const qrX = (w - qrBoxSize) / 2;
+        const qrY = 248;
+        ctx.fillStyle = "#F8FAFC";
+        ctx.strokeStyle = "#CBD5E1";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(qrX - 18, qrY - 18, qrBoxSize + 36, qrBoxSize + 36, 26);
+        ctx.fill();
+        ctx.stroke();
+
+        // Dibujar QR de alta resolución dentro
+        const qrTmp = document.createElement("canvas");
+        const okQr = dibujarQrEnCanvas(qrTmp, PORTAL_URL, qrBoxSize);
+        if (okQr) {
+          ctx.drawImage(qrTmp, qrX, qrY, qrBoxSize, qrBoxSize);
+        } else {
+          ctx.drawImage(document.getElementById("qrCanvas"), qrX, qrY, qrBoxSize, qrBoxSize);
+        }
+
+        // Instrucciones inferiores
+        ctx.fillStyle = "#0F172A";
+        ctx.font = "800 26px Arial, sans-serif";
+        ctx.fillText("ESCANEA CON TU CELULAR", w / 2, 756);
+
+        ctx.fillStyle = "#475569";
+        ctx.font = "500 20px Arial, sans-serif";
+        ctx.fillText("Descarga el APK oficial (Android) o abre la Versión Web", w / 2, 794);
+
+        // URL chip
+        ctx.fillStyle = "#EEF2FF";
+        ctx.strokeStyle = "#C7D2FE";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(64, 822, w - 128, 52, 14);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#2E2278";
+        ctx.font = "700 20px monospace";
+        ctx.fillText(PORTAL_URL, w / 2, 855);
+
+        ctx.fillStyle = "#64748B";
+        ctx.font = "600 17px Arial, sans-serif";
+        ctx.fillText("Soporte TI Esbyte: +51 948 429 604", w / 2, 920);
+
+        const enlace = document.createElement("a");
+        enlace.download = "ESBYTE_FLEET_QR_OFICIAL.png";
+        enlace.href = card.toDataURL("image/png");
+        enlace.click();
+        mostrarToast("Tarjeta QR descargada (PNG)");
+      }
+
+      document.getElementById("btnCopiarWeb").addEventListener("click", function () {
+        copiarTexto(WEB_APP_URL, "Enlace de Versión Web copiado");
+      });
+
+      document.getElementById("btnCopiarPortal").addEventListener("click", function () {
+        copiarTexto(PORTAL_URL, "Enlace del Portal copiado");
+      });
+
+      document.getElementById("btnDescargarQrCard").addEventListener("click", descargarTarjetaQrPng);
+
+      document.getElementById("btnCompartirWa").addEventListener("click", function () {
+        const texto =
+          "🚀 *ESBYTE FLEET — Portal Oficial*\n\n" +
+          "📱 *Descargar App Android (siempre última versión v" + (infoActual.versionNombre || "1.0.8") + "):*\n" +
+          PORTAL_URL + "\n\n" +
+          "🌐 *Abrir Versión Web (PC / Navegador):*\n" +
+          WEB_APP_URL + "\n\n" +
+          "ℹ️ _Si es un equipo nuevo, al ingresar selecciona TRABAJO o PERSONAL para enviar tu solicitud de autorización._";
+        window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank", "noopener");
+      });
+
+      inicializarQr();
+      cargarUltimaVersion();
+    })();
+  </script>
+</body>
+</html>
