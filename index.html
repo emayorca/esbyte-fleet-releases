@@ -31,10 +31,27 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: var(--bg);
+      background: linear-gradient(180deg, #F4F7FB 0%, #EEF3F9 55%, #F8FAFC 100%);
       color: var(--text);
       line-height: 1.45;
       min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Fondo vectorial tecnológico (venas de circuito + rutas/vías de flota en tono suave) */
+    .bg-tech-pattern {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-tech-pattern svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .hero {
@@ -43,6 +60,7 @@
       padding: 28px 16px 56px;
       text-align: center;
       position: relative;
+      z-index: 1;
       overflow: hidden;
     }
 
@@ -66,20 +84,62 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 10px;
       margin: 0 auto 12px;
-      padding: 8px 22px 8px 14px;
-      border-radius: 22px;
+      padding: 10px 24px 10px 14px;
+      border-radius: 26px;
       background: #FFFFFF;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(255, 255, 255, 0.16);
+    }
+
+    .esb-neon-badge {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .esb-neon-glow {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.32), 0 0 22px rgba(139, 92, 246, 0.2);
+      animation: esbNeonPulse 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .esb-neon-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      transform-origin: center;
+      animation: esbNeonSway 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .esb-neon-inner {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
     }
 
     .esb-chip-svg {
-      width: 58px;
-      height: 76px;
+      width: 56px;
+      height: 56px;
       flex-shrink: 0;
       display: block;
-      filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.14));
+      filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.14));
     }
 
     .brand-wordmark {
@@ -93,7 +153,20 @@
       user-select: none;
     }
 
-    /* Animación corporativa Microchip ESBYTE (idéntica a tablas HTML Web) */
+    /* Animación corporativa Microchip ESBYTE + Aro Neón cortado con balanceo suave */
+    @keyframes esbNeonSway {
+      0%   { transform: rotate(0deg); }
+      25%  { transform: rotate(22deg); }
+      50%  { transform: rotate(0deg); }
+      75%  { transform: rotate(-22deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes esbNeonPulse {
+      0%, 100% { opacity: 0.78; transform: scale(0.98); }
+      50%      { opacity: 1; transform: scale(1.03); }
+    }
+
     @keyframes esbChipFillRise {
       0% { transform: translateY(46px); }
       75%, 90% { transform: translateY(0); }
@@ -487,55 +560,169 @@
       .meta-grid { grid-template-columns: 1fr 1fr; }
       .meta-item:last-child { grid-column: span 2; }
       .btn-row { grid-template-columns: 1fr; }
-      .brand-logo-card { padding: 7px 18px 7px 12px; }
-      .esb-chip-svg { width: 50px; height: 66px; }
+      .brand-logo-card { padding: 8px 18px 8px 12px; gap: 8px; }
+      .esb-neon-badge { width: 72px; height: 72px; }
+      .esb-neon-inner { width: 60px; height: 60px; }
+      .esb-chip-svg { width: 48px; height: 48px; }
       .brand-wordmark { font-size: 32px; }
     }
   </style>
 </head>
 <body>
+  <!-- Fondo sutil con venas tecnológicas de circuito y vectores de rutas/vías de flota -->
+  <div class="bg-tech-pattern" aria-hidden="true">
+    <svg viewBox="0 0 1440 960" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="esbDotGrid" width="44" height="44" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.2" fill="#94A3B8" opacity="0.22" />
+        </pattern>
+        <linearGradient id="esbRoadGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.16" />
+          <stop offset="50%" stop-color="#6366F1" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.16" />
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="960" fill="url(#esbDotGrid)" />
+
+      <!-- Rutas / vías curvas de operación de flota (izquierda y derecha) -->
+      <g fill="none" stroke-linecap="round">
+        <!-- Autopista curva izquierda -->
+        <path d="M -60 340 C 120 330, 210 470, 140 620 C 80 750, 220 860, 340 980" stroke="#94A3B8" stroke-width="26" opacity="0.10" />
+        <path d="M -60 340 C 120 330, 210 470, 140 620 C 80 750, 220 860, 340 980" stroke="#0284C7" stroke-width="2" stroke-dasharray="14 14" opacity="0.26" />
+
+        <!-- Autopista curva derecha -->
+        <path d="M 1500 280 C 1310 320, 1210 450, 1290 610 C 1365 760, 1210 865, 1080 990" stroke="#94A3B8" stroke-width="26" opacity="0.10" />
+        <path d="M 1500 280 C 1310 320, 1210 450, 1290 610 C 1365 760, 1210 865, 1080 990" stroke="#F59E0B" stroke-width="2" stroke-dasharray="14 14" opacity="0.28" />
+
+        <!-- Vía transversal sutil -->
+        <path d="M -40 760 C 260 700, 420 830, 720 800 C 1020 770, 1180 650, 1480 720" stroke="url(#esbRoadGrad)" stroke-width="3" stroke-dasharray="8 10" />
+      </g>
+
+      <!-- Venas tecnológicas / circuitos PCB izquierda -->
+      <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.24">
+        <path d="M 40 260 L 145 260 L 185 300 L 310 300" stroke="#0EA5E9" />
+        <path d="M 40 292 L 122 292 L 154 324 L 245 324" stroke="#6366F1" />
+        <path d="M 80 490 L 190 490 L 230 530 L 360 530" stroke="#10B981" />
+        <path d="M 60 535 L 160 535 L 195 570 L 285 570" stroke="#F59E0B" />
+        <path d="M 110 820 L 240 820 L 275 785 L 390 785" stroke="#0EA5E9" />
+        <circle cx="314" cy="300" r="4.5" fill="#0EA5E9" />
+        <circle cx="249" cy="324" r="3.8" fill="#6366F1" />
+        <circle cx="364" cy="530" r="4.5" fill="#10B981" />
+        <circle cx="289" cy="570" r="3.8" fill="#F59E0B" />
+        <circle cx="394" cy="785" r="4.5" fill="#0EA5E9" />
+        <circle cx="40" cy="260" r="4" fill="#FFFFFF" stroke="#0EA5E9" />
+        <circle cx="80" cy="490" r="4" fill="#FFFFFF" stroke="#10B981" />
+      </g>
+
+      <!-- Venas tecnológicas / circuitos PCB derecha -->
+      <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.24">
+        <path d="M 1400 250 L 1280 250 L 1240 290 L 1110 290" stroke="#8B5CF6" />
+        <path d="M 1400 284 L 1310 284 L 1275 319 L 1170 319" stroke="#0EA5E9" />
+        <path d="M 1370 500 L 1250 500 L 1210 540 L 1075 540" stroke="#F59E0B" />
+        <path d="M 1390 546 L 1285 546 L 1250 581 L 1150 581" stroke="#14B8A6" />
+        <path d="M 1340 830 L 1215 830 L 1175 790 L 1055 790" stroke="#6366F1" />
+        <circle cx="1106" cy="290" r="4.5" fill="#8B5CF6" />
+        <circle cx="1166" cy="319" r="3.8" fill="#0EA5E9" />
+        <circle cx="1071" cy="540" r="4.5" fill="#F59E0B" />
+        <circle cx="1146" cy="581" r="3.8" fill="#14B8A6" />
+        <circle cx="1051" cy="790" r="4.5" fill="#6366F1" />
+        <circle cx="1400" cy="250" r="4" fill="#FFFFFF" stroke="#8B5CF6" />
+        <circle cx="1370" cy="500" r="4" fill="#FFFFFF" stroke="#F59E0B" />
+      </g>
+
+      <!-- Pines GPS / nodos de telemetría de flota muy suaves -->
+      <g opacity="0.18">
+        <g transform="translate(152, 412)" fill="#0284C7">
+          <circle cx="12" cy="12" r="10" fill="none" stroke="#0284C7" stroke-width="1.8" />
+          <circle cx="12" cy="12" r="4" />
+        </g>
+        <g transform="translate(1254, 424)" fill="#D97706">
+          <circle cx="12" cy="12" r="10" fill="none" stroke="#D97706" stroke-width="1.8" />
+          <circle cx="12" cy="12" r="4" />
+        </g>
+        <g transform="translate(208, 690)" fill="#059669">
+          <circle cx="12" cy="12" r="11" fill="none" stroke="#059669" stroke-width="1.6" stroke-dasharray="4 3" />
+          <circle cx="12" cy="12" r="4" />
+        </g>
+        <g transform="translate(1210, 686)" fill="#4F46E5">
+          <circle cx="12" cy="12" r="11" fill="none" stroke="#4F46E5" stroke-width="1.6" stroke-dasharray="4 3" />
+          <circle cx="12" cy="12" r="4" />
+        </g>
+      </g>
+    </svg>
+  </div>
+
   <header class="hero">
     <div class="hero-inner">
       <div class="brand-logo-card" aria-label="ESBYTE.pe">
-        <svg class="esb-chip-svg" viewBox="5 3 79 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo animado ESBYTE">
-          <defs>
-            <clipPath id="esbChipClipHero">
-              <rect x="34" y="32" width="46" height="46" rx="8" ry="8" />
-            </clipPath>
-            <linearGradient id="esbChipGradHero" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#1d4ed8" />
-              <stop offset="50%" stop-color="#1e6091" />
-              <stop offset="100%" stop-color="#0ea5e9" />
-            </linearGradient>
-          </defs>
-          <!-- Pines superiores -->
-          <line class="esb-chip-pin" x1="43" y1="32" x2="43" y2="20" stroke="#f97316" stroke-width="3.2" stroke-linecap="round" />
-          <line class="esb-chip-pin" x1="52" y1="32" x2="52" y2="12" stroke="#0ea5e9" stroke-width="3.2" stroke-linecap="round" />
-          <circle class="esb-chip-dot" cx="52" cy="9.5" r="3.6" fill="#0ea5e9" />
-          <line class="esb-chip-pin" x1="62" y1="32" x2="62" y2="20" stroke="#10b981" stroke-width="3.2" stroke-linecap="round" />
-          <line class="esb-chip-pin" x1="71" y1="32" x2="71" y2="12" stroke="#8b5cf6" stroke-width="3.2" stroke-linecap="round" />
-          <circle class="esb-chip-dot" cx="71" cy="9.5" r="3.6" fill="#8b5cf6" />
-          <!-- Pines izquierdos -->
-          <line class="esb-chip-pin" x1="34" y1="41" x2="14" y2="41" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round" />
-          <circle class="esb-chip-dot" cx="11.5" cy="41" r="3.6" fill="#f59e0b" />
-          <line class="esb-chip-pin" x1="34" y1="50" x2="22" y2="50" stroke="#ec4899" stroke-width="3.2" stroke-linecap="round" />
-          <line class="esb-chip-pin" x1="34" y1="60" x2="14" y2="60" stroke="#14b8a6" stroke-width="3.2" stroke-linecap="round" />
-          <circle class="esb-chip-dot" cx="11.5" cy="60" r="3.6" fill="#14b8a6" />
-          <line class="esb-chip-pin" x1="34" y1="69" x2="22" y2="69" stroke="#6366f1" stroke-width="3.2" stroke-linecap="round" />
-          <!-- Pines inferiores -->
-          <line class="esb-chip-pin" x1="43" y1="78" x2="43" y2="98" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round" />
-          <circle class="esb-chip-dot" cx="43" cy="100.5" r="3.6" fill="#ef4444" />
-          <line class="esb-chip-pin" x1="52" y1="78" x2="52" y2="90" stroke="#06b6d4" stroke-width="3.2" stroke-linecap="round" />
-          <line class="esb-chip-pin" x1="62" y1="78" x2="62" y2="98" stroke="#22c55e" stroke-width="3.2" stroke-linecap="round" />
-          <circle class="esb-chip-dot" cx="62" cy="100.5" r="3.6" fill="#22c55e" />
-          <line class="esb-chip-pin" x1="71" y1="78" x2="71" y2="90" stroke="#a855f7" stroke-width="3.2" stroke-linecap="round" />
-          <!-- Cuerpo del chip ES con llenado ascendente -->
-          <rect x="34" y="32" width="46" height="46" rx="8" ry="8" fill="#e2e8f0" stroke="#1e6091" stroke-width="2" />
-          <g clip-path="url(#esbChipClipHero)">
-            <rect class="esb-chip-fill" x="34" y="32" width="46" height="46" fill="url(#esbChipGradHero)" />
-          </g>
-          <text x="57" y="62.5" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="22" font-weight="900" fill="#ffffff" letter-spacing="0.5">ES</text>
-        </svg>
+        <div class="esb-neon-badge">
+          <span class="esb-neon-glow" aria-hidden="true"></span>
+          <!-- Aro neón cortado arriba y abajo con balanceo suave derecha/izquierda -->
+          <svg class="esb-neon-ring-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="esbNeonGradRight" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#10B981" />
+                <stop offset="50%" stop-color="#00F5FF" />
+                <stop offset="100%" stop-color="#0EA5E9" />
+              </linearGradient>
+              <linearGradient id="esbNeonGradLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F59E0B" />
+                <stop offset="50%" stop-color="#D946EF" />
+                <stop offset="100%" stop-color="#6366F1" />
+              </linearGradient>
+              <filter id="esbNeonBlur" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="2.6" />
+              </filter>
+            </defs>
+            <!-- Arco derecho (cortado arriba 20° y abajo 20°) -->
+            <path d="M 65.4 7.7 A 45 45 0 0 1 65.4 92.3" fill="none" stroke="url(#esbNeonGradRight)" stroke-width="5.5" stroke-linecap="round" filter="url(#esbNeonBlur)" opacity="0.85" />
+            <path d="M 65.4 7.7 A 45 45 0 0 1 65.4 92.3" fill="none" stroke="url(#esbNeonGradRight)" stroke-width="3.6" stroke-linecap="round" />
+            <!-- Arco izquierdo (cortado arriba 20° y abajo 20°) -->
+            <path d="M 34.6 92.3 A 45 45 0 0 1 34.6 7.7" fill="none" stroke="url(#esbNeonGradLeft)" stroke-width="5.5" stroke-linecap="round" filter="url(#esbNeonBlur)" opacity="0.85" />
+            <path d="M 34.6 92.3 A 45 45 0 0 1 34.6 7.7" fill="none" stroke="url(#esbNeonGradLeft)" stroke-width="3.6" stroke-linecap="round" />
+          </svg>
+          <div class="esb-neon-inner">
+            <svg class="esb-chip-svg" viewBox="0 3 103 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo animado ESBYTE">
+              <defs>
+                <clipPath id="esbChipClipHero">
+                  <rect x="34" y="32" width="46" height="46" rx="8" ry="8" />
+                </clipPath>
+                <linearGradient id="esbChipGradHero" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#1d4ed8" />
+                  <stop offset="50%" stop-color="#1e6091" />
+                  <stop offset="100%" stop-color="#0ea5e9" />
+                </linearGradient>
+              </defs>
+              <!-- Pines superiores -->
+              <line class="esb-chip-pin" x1="43" y1="32" x2="43" y2="20" stroke="#f97316" stroke-width="3.4" stroke-linecap="round" />
+              <line class="esb-chip-pin" x1="52" y1="32" x2="52" y2="12" stroke="#0ea5e9" stroke-width="3.4" stroke-linecap="round" />
+              <circle class="esb-chip-dot" cx="52" cy="9.5" r="3.8" fill="#0ea5e9" />
+              <line class="esb-chip-pin" x1="62" y1="32" x2="62" y2="20" stroke="#10b981" stroke-width="3.4" stroke-linecap="round" />
+              <line class="esb-chip-pin" x1="71" y1="32" x2="71" y2="12" stroke="#8b5cf6" stroke-width="3.4" stroke-linecap="round" />
+              <circle class="esb-chip-dot" cx="71" cy="9.5" r="3.8" fill="#8b5cf6" />
+              <!-- Pines izquierdos -->
+              <line class="esb-chip-pin" x1="34" y1="41" x2="14" y2="41" stroke="#f59e0b" stroke-width="3.4" stroke-linecap="round" />
+              <circle class="esb-chip-dot" cx="11.5" cy="41" r="3.8" fill="#f59e0b" />
+              <line class="esb-chip-pin" x1="34" y1="50" x2="22" y2="50" stroke="#ec4899" stroke-width="3.4" stroke-linecap="round" />
+              <line class="esb-chip-pin" x1="34" y1="60" x2="14" y2="60" stroke="#14b8a6" stroke-width="3.4" stroke-linecap="round" />
+              <circle class="esb-chip-dot" cx="11.5" cy="60" r="3.8" fill="#14b8a6" />
+              <line class="esb-chip-pin" x1="34" y1="69" x2="22" y2="69" stroke="#6366f1" stroke-width="3.4" stroke-linecap="round" />
+              <!-- Pines inferiores -->
+              <line class="esb-chip-pin" x1="43" y1="78" x2="43" y2="98" stroke="#ef4444" stroke-width="3.4" stroke-linecap="round" />
+              <circle class="esb-chip-dot" cx="43" cy="100.5" r="3.8" fill="#ef4444" />
+              <line class="esb-chip-pin" x1="52" y1="78" x2="52" y2="90" stroke="#06b6d4" stroke-width="3.4" stroke-linecap="round" />
+              <line class="esb-chip-pin" x1="62" y1="78" x2="62" y2="98" stroke="#22c55e" stroke-width="3.4" stroke-linecap="round" />
+              <circle class="esb-chip-dot" cx="62" cy="100.5" r="3.8" fill="#22c55e" />
+              <line class="esb-chip-pin" x1="71" y1="78" x2="71" y2="90" stroke="#a855f7" stroke-width="3.4" stroke-linecap="round" />
+              <!-- Cuerpo del chip ES con llenado ascendente -->
+              <rect x="34" y="32" width="46" height="46" rx="8" ry="8" fill="#e2e8f0" stroke="#1e6091" stroke-width="2" />
+              <g clip-path="url(#esbChipClipHero)">
+                <rect class="esb-chip-fill" x="34" y="32" width="46" height="46" fill="url(#esbChipGradHero)" />
+              </g>
+              <text x="57" y="62.5" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="22" font-weight="900" fill="#ffffff" letter-spacing="0.5">ES</text>
+            </svg>
+          </div>
+        </div>
         <span class="brand-wordmark">BYTE.pe</span>
       </div>
       <h1 class="brand-title"><span>FLEET</span> · GESTIÓN DE FLOTA</h1>
