@@ -1,8 +1,8 @@
 {
-    "versionCodigo":  14,
-    "versionNombre":  "1.0.13",
-    "apkUrl":  "https://github.com/emayorca/esbyte-fleet-releases/releases/download/v1.0.13-b14/EsbyteFleet_v1.0.13_b14.apk",
-    "nombreArchivo":  "EsbyteFleet_v1.0.13_b14.apk",
-    "notas":  "Verificacion en vivo del ultimo registro de contador antes de guardar (si cambia en BD, no guarda y permite editar antes de confirmar).",
-    "fechaPublicacion":  "2026-12-28 23:59:05"
+    "versionCodigo":  15,
+    "versionNombre":  "1.0.14",
+    "apkUrl":  "https://github.com/emayorca/esbyte-fleet-releases/releases/download/v1.0.14-b15/EsbyteFleet_v1.0.14_b15.apk",
+    "nombreArchivo":  "EsbyteFleet_v1.0.14_b15.apk",
+    "notas":  "Verificacion en vivo del ultimo contador y reglas Contadores_Seguridad antes de guardar en Reporte de Trabajos y Contadores.",
+    "fechaPublicacion":  "2026-12-29 00:18:20"
 }
